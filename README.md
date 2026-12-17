@@ -5,7 +5,7 @@ This project compares three Stable Diffusion models:
 
 - **SDXL (Stable Diffusion XL)** – High-quality image generation
 - **SDXL Turbo** – Optimized for speed
-- **SD3.5 (Stable Diffusion 3.5)** – Previous generation model
+- **SD3.5 (Stable Diffusion 3.5 Large)** – Stability AI's later Stable Diffusion 3.5 model
 
 We generate images from the same set of prompts and analyze:
 
@@ -25,11 +25,20 @@ The goal is to highlight trade-offs between speed and quality across models.
 | SDXL Turbo | 3.21                   | 15.6x          |
 | SD3.5      | 48.97                  | 1.02x          |
 
+> **Evidence class.** Timings are as reported from the original run over prompts 161–170 (10 prompts). Timing logs and generated images are not stored in this repository, so the values have not been independently recomputed. Timings depend on the GPU used, which is not recorded here.
+
 ---
 
 ## FID Score
 
 The Fréchet Inception Distance (FID) measures visual quality similarity between SDXL (baseline) and other models.
+
+No FID values are reported in this repository. Two limitations of the FID computed by `src/sdxl_comparison.py` should be noted before any value is reported:
+
+- It produces **one combined score**: SDXL images are used as the "real" set, and the SDXL Turbo and SD3.5 images are pooled as the "fake" set. It does not give a separate FID for each model.
+- It uses only 10 images per model, which is far too few for a stable FID estimate.
+
+FID here compares model outputs with SDXL outputs, not with real photographs, so it measures similarity to SDXL rather than image quality in absolute terms.
 
 ---
 
@@ -82,4 +91,17 @@ View Results
 Images will be saved in:  
 sdxl_images/  
 sdxl_turbo_images/  
-sd3_5_images/  
+sd3_5_images/
+
+---
+
+## Repository Contents
+
+| File | Description |
+|------|-------------|
+| `src/sdxl_comparison.py` | Generation, timing, and FID script. |
+| `requirements.txt`, `environment.yml` | Dependencies (minimum versions only). |
+| `CITATION.cff` | Citation metadata. |
+| `LICENSE` | MIT License. |
+
+`configs/experiment.yaml`, `docs/experiment_report.md`, `prompts/prompts_161_170.csv`, and `results/metrics.csv` were empty (1-byte) placeholder files and have been removed from this repository. The prompts are loaded by the script from `Gustavosta/Stable-Diffusion-Prompts` (test split, indices 160–169).
